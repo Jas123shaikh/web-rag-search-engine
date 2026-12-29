@@ -21,26 +21,30 @@ def crawl_website(start_url, max_pages=10):
         visited.add(url)
 
         try:
-            # download the webpage with browser headers
+            # 1. Try direct request first
             response = requests.get(url, headers=headers, timeout=10)
-            if response.status_code != 200:
-                continue
+            clean_text = ""
 
-            # parse HTML and remove messy scripts/styles
-            soup = BeautifulSoup(response.text, "html.parser")
-            for tag in soup(["script", "style", "nav", "footer", "header", "aside"]):
-                tag.decompose()
+            if response.status_code == 200:
+                soup = BeautifulSoup(response.text, "html.parser")
+                for tag in soup(["script", "style", "nav", "footer", "header", "aside"]):
+                    tag.decompose()
+                clean_text = " ".join(soup.stripped_strings)
 
-            # extract clean text
-            clean_text = " ".join(soup.stripped_strings)
+                # find more links on this page to crawl next
+                for link in soup.find_all("a", href=True):
+                    full_url = urljoin(url, link["href"]).split("#")[0]
+                    if urlparse(full_url).netloc == domain and full_url not in visited:
+                        to_visit.append(full_url)
+
+            # Automatic fallback if site blocked scraping or returned empty text
+            if len(clean_text) < 200:
+                fallback = requests.get(f"https://jina.ai{url}", timeout=15)
+                if fallback.status_code == 200:
+                    clean_text = fallback.text.strip()
+
             if clean_text:
                 results.append({"url": url, "content": clean_text})
-
-            # find more links on this page to crawl next
-            for link in soup.find_all("a", href=True):
-                full_url = urljoin(url, link["href"]).split("#")[0]
-                if urlparse(full_url).netloc == domain and full_url not in visited:
-                    to_visit.append(full_url)
 
         except Exception as e:
             print(f"Failed to crawl {url}: {e}")
