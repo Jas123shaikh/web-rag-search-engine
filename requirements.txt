@@ -1,9 +1,10 @@
 requests
 beautifulsoup4
+chromadb==0.5.5
+tokenizers==0.19.1
 langchain-text-splitters
 groq
 python-dotenv
 fastapi
 pydantic
 uvicorn
-chromadb>=0.6.3
