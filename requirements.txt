@@ -7,3 +7,4 @@ python-dotenv
 fastapi
 pydantic
 uvicorn
+tokenizers==0.19.1
