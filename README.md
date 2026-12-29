@@ -25,7 +25,7 @@ Live Demo: https://web-rag-search-engine.vercel.app/
  1. Backend Setup
 ```bash
 # Clone the repository
-git clone https://github.com
+git clone https://github.com/Jas123shaikh/web-rag-search-engine.git
 cd web-rag-search-engine
 
 # Create and activate virtual environment
