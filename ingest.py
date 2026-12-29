@@ -10,7 +10,7 @@ def ingest_websites(urls: list[str], max_pages: int = 10):
         all_pages.extend(pages)
 
 # split text into chunks
-    splitter = RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=50)
+    splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=100)
     chunks, metadatas, ids = [], [], []
 
     for i, page in enumerate(all_pages):
