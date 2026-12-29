@@ -9,7 +9,7 @@ load_dotenv()
 def ask_question(question: str) -> dict:
     start_time = time.time()
     # connect to docker chromadb
-    chroma_client= chromadb.HttpClient(host="localhost", port=8000)
+    client = chromadb.PersistentClient(path="./chroma_db")
     collection = chroma_client.get_collection(name="web_rag")
 
     # Retrieve the top 3 most relevent webpage chunks
