@@ -24,7 +24,7 @@ def ingest_websites(urls: list[str], max_pages: int = 10):
         return        
 
 # connect to ChromaDB running inside docker
-    client = chromadb.HttpClient(host="localhost", port=8000)
+    client = chromadb.PersistentClient(path="./chroma_db")
     collection = client.get_or_create_collection(name="web_rag")
     collection.upsert(documents=chunks, metadatas=metadatas, ids=ids)
 
