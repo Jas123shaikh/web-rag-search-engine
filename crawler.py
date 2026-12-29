@@ -39,7 +39,7 @@ def crawl_website(start_url, max_pages=10):
 
             # Automatic fallback if site blocked scraping or returned empty text
             if len(clean_text) < 200:
-                fallback = requests.get(f"https://jina.ai{url}", timeout=15)
+                fallback = requests.get("https://r" + ".jina.ai/" + url, timeout=15)
                 if fallback.status_code == 200:
                     clean_text = fallback.text.strip()
 
