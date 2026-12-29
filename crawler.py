@@ -44,7 +44,7 @@ def crawl_website(start_url, max_pages=10):
                     clean_text = fallback.text.strip()
 
             if clean_text:
-                results.append({"url": url, "content": clean_text[:12000]})
+                results.append({"url": url, "content": clean_text[:4000]})
 
         except Exception as e:
             print(f"Failed to crawl {url}: {e}")
