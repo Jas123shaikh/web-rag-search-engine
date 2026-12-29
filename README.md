@@ -63,6 +63,6 @@ docker run -p 8001:8001 --env-file .env web-rag-backend
 
 ## License & Copyright
 
-© 2026 [Your Full Name]. All Rights Reserved.
+© 2026 Jasmeen Shaikh. All Rights Reserved.
 
 This repository is publicly visible for portfolio and interview demonstration purposes only. Unauthorized copying, modification, distribution, or commercial use of this code without explicit written permission from the author is strictly prohibited.
